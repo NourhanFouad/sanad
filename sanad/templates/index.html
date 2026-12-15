@@ -26,7 +26,7 @@
 <div class="wrap">
   <h1 dir="rtl">سند · Sanad</h1>
   <p class="lede">
-    {{ pages }} pages indexed from {{ documents|length }} documents · method: {{ method }} · abstain threshold {{ threshold }}.
+    {{ pages }} pages indexed from {{ documents|length }} documents · method: {{ method }} · score floor {{ threshold }} · coverage floor {{ coverage_floor }}.
     Ask in Arabic or English; the answer comes back with the document and the page, or not at all.
   </p>
 
@@ -62,7 +62,7 @@
     {% endif %}
   {% endif %}
 
-  <p class="small">Prototype on synthetic documents. Retrieval, not generation: it quotes the page it found and refuses when nothing matches. Evaluation: see README.</p>
+  <p class="small">Prototype. The demo serves the same documents and settings as the reported evaluation (two Wikipedia articles, CC BY-SA 4.0). Retrieval, not generation: it quotes the page it found and refuses when nothing matches. Evaluation: see README.</p>
 </div>
 </body>
 </html>

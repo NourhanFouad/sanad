@@ -2,13 +2,13 @@
   "pages": 78,
   "methods": {
     "bm25": {
-      "threshold": 0.0,
-      "minimum_coverage": 0.5,
+      "threshold": 2.7,
+      "minimum_coverage": 0.3,
       "dev_overall": 0.667,
       "paraphrase_en": {
         "n": 3,
         "page_at_1": 1,
-        "answered": 2,
+        "answered": 3,
         "misses": [
           {
             "q": "What is the reservoir behind it called?",
@@ -16,58 +16,54 @@
           },
           {
             "q": "Which country helped Egypt pay for and build it?",
-            "why": "abstained (coverage 0.41, unknown 0.20)"
+            "why": "cited aswan p46, gold aswan p[1]"
           }
         ],
         "page_at_1_rate": 0.333,
-        "answer_rate": 0.667
+        "answer_rate": 1.0
       },
       "arabic": {
         "n": 3,
         "page_at_1": 2,
-        "answered": 3,
+        "answered": 2,
         "misses": [
           {
             "q": "في عهد أي خديوي افتُتح المتحف؟",
-            "why": "cited museum p7, gold museum p[1, 10]"
+            "why": "abstained (coverage 0.63, unknown 0.40)"
           }
         ],
         "page_at_1_rate": 0.667,
-        "answer_rate": 1.0
+        "answer_rate": 0.667
       },
       "hard_negatives": {
         "n": 3,
-        "correct_abstain": 0,
+        "correct_abstain": 1,
         "misses": [
           {
-            "q": "What is the installed capacity of the Grand Ethiopian Renaissance Dam?",
-            "why": "answered from aswan p34"
+            "q": "What is the capacity of the Three Gorges Dam?",
+            "why": "answered from aswan p16"
           },
           {
-            "q": "متى افتُتح المتحف المصري الكبير في الجيزة؟",
-            "why": "answered from museum p27"
-          },
-          {
-            "q": "ما هو سعر تذكرة دخول المتحف للطلبة؟",
+            "q": "ما هو سعر تذكرة الطلبة؟",
             "why": "answered from museum p25"
           }
         ],
-        "abstain_rate": 0.0
+        "abstain_rate": 0.333
       },
-      "overall": 0.333
+      "overall": 0.444
     },
     "tfidf": {
       "threshold": 0.0,
-      "minimum_coverage": 0.6,
-      "dev_overall": 0.667,
+      "minimum_coverage": 0.3,
+      "dev_overall": 0.556,
       "paraphrase_en": {
         "n": 3,
         "page_at_1": 1,
-        "answered": 1,
+        "answered": 2,
         "misses": [
           {
             "q": "Which country helped Egypt pay for and build it?",
-            "why": "abstained (coverage 0.53, unknown 0.20)"
+            "why": "cited aswan p38, gold aswan p[1]"
           },
           {
             "q": "What surface area does the lake cover?",
@@ -75,7 +71,7 @@
           }
         ],
         "page_at_1_rate": 0.333,
-        "answer_rate": 0.333
+        "answer_rate": 0.667
       },
       "arabic": {
         "n": 3,
@@ -90,15 +86,15 @@
         "correct_abstain": 0,
         "misses": [
           {
-            "q": "What is the installed capacity of the Grand Ethiopian Renaissance Dam?",
-            "why": "answered from aswan p34"
+            "q": "What is the capacity of the Three Gorges Dam?",
+            "why": "answered from aswan p31"
           },
           {
-            "q": "متى افتُتح المتحف المصري الكبير في الجيزة؟",
-            "why": "answered from museum p17"
+            "q": "متى افتُتح متحف طنطا؟",
+            "why": "answered from museum p23"
           },
           {
-            "q": "ما هو سعر تذكرة دخول المتحف للطلبة؟",
+            "q": "ما هو سعر تذكرة الطلبة؟",
             "why": "answered from museum p25"
           }
         ],
@@ -108,8 +104,8 @@
     },
     "lsa": {
       "threshold": 0.0,
-      "minimum_coverage": 0.5,
-      "dev_overall": 0.556,
+      "minimum_coverage": 0.3,
+      "dev_overall": 0.444,
       "paraphrase_en": {
         "n": 3,
         "page_at_1": 0,
@@ -141,16 +137,24 @@
       },
       "hard_negatives": {
         "n": 3,
-        "correct_abstain": 2,
+        "correct_abstain": 0,
         "misses": [
           {
-            "q": "متى افتُتح المتحف المصري الكبير في الجيزة؟",
+            "q": "What is the capacity of the Three Gorges Dam?",
+            "why": "answered from aswan p1"
+          },
+          {
+            "q": "متى افتُتح متحف طنطا؟",
             "why": "answered from museum p4"
+          },
+          {
+            "q": "ما هو سعر تذكرة الطلبة؟",
+            "why": "answered from museum p25"
           }
         ],
-        "abstain_rate": 0.667
+        "abstain_rate": 0.0
       },
-      "overall": 0.556
+      "overall": 0.333
     }
   }
 }

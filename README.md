@@ -45,15 +45,19 @@ Two suites, kept apart so nothing is tuned on what is reported:
 
 ```
 method    thr   cov    dev  EN page@1   EN ans  AR page@1   AR ans
-bm25     0.00  0.50   0.67       0.33     0.67       0.67     1.00
-tfidf    0.00  0.60   0.67       0.33     0.33       1.00     1.00
-lsa      0.00  0.50   0.56       0.00     1.00       1.00     1.00
+bm25     2.70  0.30   0.56       0.33     0.67       1.00     1.00
+tfidf    0.00  0.30   0.56       0.33     0.67       1.00     1.00
+lsa      0.00  0.30   0.44       0.00     1.00       1.00     1.00
 
 method neg abstain    overall
-bm25         0.00       0.33
+bm25         0.33       0.44
 tfidf        0.00       0.44
-lsa          0.67       0.56
+lsa          0.00       0.33
 ```
+
+The demo serves the same 78 pages and the settings of the best held-out method
+(BM25, score floor 2.7, coverage floor 0.3), so what a visitor sees is what the
+table describes.
 
 - `EN page@1` / `AR page@1`: the cited chunk contains the answer string.
 - `EN ans` / `AR ans`: the share of questions it was willing to answer at all.

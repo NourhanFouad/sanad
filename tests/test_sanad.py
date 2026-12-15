@@ -67,6 +67,11 @@ def test_a_hard_negative_naming_another_dam_is_refused():
     assert verdict["unknown_tokens"] or verdict["coverage"] < 1.0
 
 
+def test_every_hard_negative_asks_about_something_the_corpus_lacks():
+    from sanad.fresh_eval import negatives_are_truly_unanswerable
+    assert negatives_are_truly_unanswerable() == []
+
+
 def test_the_fresh_suite_reports_english_arabic_and_negatives_separately():
     from sanad.fresh_eval import run
     report = run()
@@ -105,10 +110,11 @@ def test_the_demo_cites_a_page_and_refuses_what_it_does_not_have():
     from sanad.app import create_app
     app = create_app()
     client = app.test_client()
-    found = client.get("/api/ask?q=How many days do I have to return a product?").get_json()
+    found = client.get("/api/ask?q=How tall does the dam stand?").get_json()
     assert found["abstained"] is False
-    assert found["citation"] == {"document": "returns", "page": 2}
-    missing = client.get("/api/ask?q=What is the CEO email address?").get_json()
+    assert found["citation"]["document"] == "aswan"
+    assert isinstance(found["citation"]["page"], int)
+    missing = client.get("/api/ask?q=How tall is the Hoover Dam?").get_json()
     assert missing["abstained"] is True
 
 

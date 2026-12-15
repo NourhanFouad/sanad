@@ -3,26 +3,54 @@
 If the documents do not contain the answer, it says so instead of guessing.
 """
 
+import json
 import os
 import pathlib
 
 from flask import Flask, jsonify, render_template, request
 
-from sanad.evaluate import build_corpus
-from sanad.index import BM25, LSA, Tfidf, decide, rank
+from sanad.index import BM25, Corpus, LSA, Page, Tfidf, decide, rank
+from sanad.wiki import build_pages
 
-# thresholds and coverage floors chosen on the synthetic dev corpus
-THRESHOLDS = {"bm25": 0.05, "tfidf": 0.30, "lsa": 0.60}
-COVERAGE = {"bm25": 0.5, "tfidf": 0.6, "lsa": 0.5}
 RETRIEVERS = {"bm25": BM25, "tfidf": Tfidf, "lsa": LSA}
 
+# The demo serves the same documents and the same settings as the reported
+# evaluation, so what a visitor sees is what the numbers describe.
+def best_method():
+    """The method the held-out evaluation chose, so the demo matches the report."""
+    path = pathlib.Path("results-fresh.json")
+    if path.exists():
+        report = json.loads(path.read_text())
+        methods = report.get("methods", {})
+        if methods:
+            return max(methods.items(), key=lambda item: item[1].get("overall", 0))[0]
+    return "bm25"
 
-def create_app(corpus_directory=None, method="bm25"):
+
+DEFAULT_METHOD = os.environ.get("SANAD_METHOD", best_method())
+
+
+def evaluation_settings(method):
+    """The threshold and coverage floor that the evaluation chose for a method."""
+    path = pathlib.Path("results-fresh.json")
+    if path.exists():
+        report = json.loads(path.read_text())
+        entry = report.get("methods", {}).get(method)
+        if entry:
+            return entry["threshold"], entry["minimum_coverage"], report.get("pages")
+    return 0.0, 0.5, None
+
+
+def create_app(corpus_directory=None, method=DEFAULT_METHOD):
     app = Flask(__name__, template_folder="templates")
-    corpus = build_corpus(corpus_directory or os.environ.get("SANAD_CORPUS", "data/pdfs"))
+    if corpus_directory:
+        from sanad.evaluate import build_corpus as synthetic_corpus
+
+        corpus = synthetic_corpus(corpus_directory)
+    else:
+        corpus = Corpus([Page(doc_id, number, text) for doc_id, number, text in build_pages()])
     retriever = RETRIEVERS[method](corpus)
-    threshold = THRESHOLDS[method]
-    minimum_coverage = COVERAGE[method]
+    threshold, minimum_coverage, _ = evaluation_settings(method)
     app.config["CORPUS"] = corpus
     app.config["RETRIEVER"] = retriever
     app.config["THRESHOLD"] = threshold
@@ -61,9 +89,12 @@ def create_app(corpus_directory=None, method="bm25"):
         wanted = set(tokenise(question))
         best, best_overlap = "", 0
         for sentence in sentences(page.text):
-            overlap = len(wanted & set(tokenise(sentence)))
+            cleaned = sentence.strip()
+            if cleaned.startswith("=") or len(cleaned.split()) < 6:
+                continue  # a section header is not an answer
+            overlap = len(wanted & set(tokenise(cleaned)))
             if overlap > best_overlap:
-                best, best_overlap = sentence.strip(), overlap
+                best, best_overlap = cleaned, overlap
         return best or page.text.strip()[:300]
 
     @app.get("/")
@@ -75,6 +106,7 @@ def create_app(corpus_directory=None, method="bm25"):
             pages=len(corpus),
             method=method,
             threshold=threshold,
+            coverage_floor=minimum_coverage,
             documents=sorted({page.doc_id for page in corpus.pages}),
         )
 
@@ -89,6 +121,7 @@ def create_app(corpus_directory=None, method="bm25"):
             pages=len(corpus),
             method=method,
             threshold=threshold,
+            coverage_floor=minimum_coverage,
             documents=sorted({page.doc_id for page in corpus.pages}),
         )
 

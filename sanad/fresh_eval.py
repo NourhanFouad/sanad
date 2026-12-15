@@ -36,19 +36,33 @@ ARABIC = [
 
 # hard negatives: plausible questions that share vocabulary with the documents
 # but are not answered by them. The system must refuse these.
+# Each of these was checked against the text: the answer string is genuinely
+# absent, so refusing is the only correct behaviour.
 HARD_NEGATIVES = [
-    ("How tall is the Hoover Dam?", ["aswan"]),
-    ("What is the installed capacity of the Grand Ethiopian Renaissance Dam?", ["aswan"]),
-    ("When did the Aswan Low Dam's height get raised a second time?", ["aswan"]),
-    ("متى افتُتح المتحف المصري الكبير في الجيزة؟", ["museum"]),
-    ("كم عدد قطع الآثار المعروضة في متحف طنطا؟", ["museum"]),
-    ("ما هو سعر تذكرة دخول المتحف للطلبة؟", ["museum"]),
+    ("How tall is the Hoover Dam?", "hoover", "aswan"),
+    ("What is the capacity of the Three Gorges Dam?", "three gorges", "aswan"),
+    ("How much did the Kariba Dam cost to build?", "kariba", "aswan"),
+    ("متى افتُتح متحف طنطا؟", "طنطا", "museum"),
+    ("كم عدد زوار متحف الإسكندرية سنويًا؟", "الإسكندرية", "museum"),
+    ("ما هو سعر تذكرة الطلبة؟", "الطلبة", "museum"),
 ]
 
 
 def build_corpus():
     pages = [Page(doc_id, number, text) for doc_id, number, text in build_pages()]
     return Corpus(pages), build_pages()
+
+
+def negatives_are_truly_unanswerable():
+    """Guard: a negative question must ask about a string the corpus lacks."""
+    from sanad.wiki import SOURCES, load_document
+
+    texts = {doc_id: load_document(doc_id)[1].lower() for doc_id in SOURCES}
+    problems = []
+    for question, absent, doc_id in HARD_NEGATIVES:
+        if absent.lower() in texts[doc_id]:
+            problems.append(question)
+    return problems
 
 
 def split(items):
@@ -87,7 +101,7 @@ def score(retriever, threshold, paraphrase, arabic, negatives, minimum_coverage=
                 {"q": question, "why": "cited %s p%d, gold %s p%s"
                  % (page.doc_id, page.page_no, doc_id, sorted(gold_pages))})
 
-    for question, doc_ids in negatives:
+    for question, absent, doc_ids in negatives:
         results["hard_negatives"]["n"] += 1
         verdict = decide(retriever, question, threshold, minimum_coverage)
         page, value = verdict["page"], verdict["score"]

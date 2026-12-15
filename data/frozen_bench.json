@@ -1,0 +1,154 @@
+{
+  "settings": {
+    "method": "bm25",
+    "threshold": 2.7,
+    "minimum_coverage": 0.3
+  },
+  "sha256": "f680d42036908ab84fe203fa43b11dcec3366b8a88f0eeaeef7eda570dd84264",
+  "items": [
+    {
+      "question": "When was the decree on the stone issued?",
+      "document": "rosetta",
+      "needle": "196 BC",
+      "category": "en"
+    },
+    {
+      "question": "What kind of stone is it?",
+      "document": "rosetta",
+      "needle": "granodiorite",
+      "category": "en"
+    },
+    {
+      "question": "Where has it been on display since 1802?",
+      "document": "rosetta",
+      "needle": "British Museum",
+      "category": "en"
+    },
+    {
+      "question": "In which year was it found?",
+      "document": "rosetta",
+      "needle": "1799",
+      "category": "en"
+    },
+    {
+      "question": "Who announced the transliteration in 1822?",
+      "document": "rosetta",
+      "needle": "Champollion",
+      "category": "en"
+    },
+    {
+      "question": "Which scripts appear on it?",
+      "document": "rosetta",
+      "needle": "hieroglyphic",
+      "category": "en"
+    },
+    {
+      "question": "What happened to it under the Capitulation of Alexandria?",
+      "document": "rosetta",
+      "needle": "1801",
+      "category": "en"
+    },
+    {
+      "question": "Which decree does the text belong to?",
+      "document": "rosetta",
+      "needle": "Memphis",
+      "category": "en"
+    },
+    {
+      "question": "من هو الكاتب الذي ألّف رواية باسم الحي؟",
+      "document": "khan",
+      "needle": "نجيب محفوظ",
+      "category": "ar"
+    },
+    {
+      "question": "في أي سنة ميلادية أُنشئ الحي؟",
+      "document": "khan",
+      "needle": "1382",
+      "category": "ar"
+    },
+    {
+      "question": "ما الذي يتميز به الحي إلى جانب الأسواق؟",
+      "document": "khan",
+      "needle": "بازارات",
+      "category": "ar"
+    },
+    {
+      "question": "من أي عصر يعود الحي القديم؟",
+      "document": "khan",
+      "needle": "المماليك",
+      "category": "ar"
+    },
+    {
+      "question": "في أي محافظة يقع الحي؟",
+      "document": "khan",
+      "needle": "القاهرة",
+      "category": "ar"
+    },
+    {
+      "question": "ماذا يجذب الحي بالنسبة للزوار؟",
+      "document": "khan",
+      "needle": "سياحي",
+      "category": "ar"
+    },
+    {
+      "question": "ما اسم الرواية التي حملت اسم الحي؟",
+      "document": "khan",
+      "needle": "خان الخليلي",
+      "category": "ar"
+    },
+    {
+      "question": "ما نوع المحلات الموجودة في الحي؟",
+      "document": "khan",
+      "needle": "مطاعم",
+      "category": "ar"
+    },
+    {
+      "question": "How much is a ticket to the British Museum?",
+      "absent": "ticket",
+      "document": "rosetta",
+      "category": "negative"
+    },
+    {
+      "question": "Does the museum offer insurance for the stone?",
+      "absent": "insurance",
+      "document": "rosetta",
+      "category": "negative"
+    },
+    {
+      "question": "Which restaurant is inside the museum?",
+      "absent": "restaurant",
+      "document": "rosetta",
+      "category": "negative"
+    },
+    {
+      "question": "Is there a hotel next to the stone?",
+      "absent": "hotel",
+      "document": "rosetta",
+      "category": "negative"
+    },
+    {
+      "question": "كم يبعد خان الخليلي عن المطار؟",
+      "absent": "المطار",
+      "document": "khan",
+      "category": "negative"
+    },
+    {
+      "question": "هل يوجد مترو قريب من خان الخليلي؟",
+      "absent": "مترو",
+      "document": "khan",
+      "category": "negative"
+    },
+    {
+      "question": "ما هو سعر التأمين على البضائع في الخان؟",
+      "absent": "التأمين",
+      "document": "khan",
+      "category": "negative"
+    },
+    {
+      "question": "هل توجد فنادق داخل خان الخليلي؟",
+      "absent": "فنادق",
+      "document": "khan",
+      "category": "negative"
+    }
+  ]
+}

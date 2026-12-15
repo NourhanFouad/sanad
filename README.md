@@ -74,6 +74,59 @@ item list, and a test fails if the questions change without the report being
 regenerated. A release claim needs a fresh frozen set authored after the next
 round of changes; this one has now been looked at.
 
+## The release benchmark
+
+A second, larger benchmark on material this project never used for tuning:
+English (Rosetta Stone) and Arabic (خان الخليلي) Wikipedia articles, CC BY-SA 4.0,
+chunked into 78 pages. 24 items: 8 English paraphrases, 8 Arabic questions, 8 hard
+negatives. The item list is frozen with a SHA-256 in `data/frozen_bench.json`
+before the retriever runs, and the settings are the ones chosen on the older dev
+half (BM25, score floor 2.7, coverage floor 0.3). Nothing in this set was tuned on.
+
+`python3 -m sanad.bench`:
+
+```
+en         4/ 8  0.50
+ar         4/ 8  0.50
+negative   3/ 8  0.38
+overall   11/24  0.46
+```
+
+Per item, from the same run:
+
+| # | question | category | outcome | cited |
+|---|---|---|---|---|
+| 1 | When was the decree on the stone issued? | en | correct | rosetta p12 |
+| 2 | What kind of stone is it? | en | wrong page | rosetta p15 |
+| 3 | Where has it been on display since 1802? | en | correct | rosetta p3 |
+| 4 | In which year was it found? | en | wrong page | rosetta p14 |
+| 5 | Who announced the transliteration in 1822? | en | correct | rosetta p3 |
+| 6 | Which scripts appear on it? | en | abstained | rosetta p40 |
+| 7 | What happened under the Capitulation of Alexandria? | en | correct | rosetta p2 |
+| 8 | Which decree does the text belong to? | en | wrong page | rosetta p12 |
+| 9 | من هو الكاتب الذي ألّف رواية باسم الحي؟ | ar | correct | khan p1 |
+| 10 | في أي سنة ميلادية أُنشئ الحي؟ | ar | abstained | khan p15 |
+| 11 | ما الذي يتميز به الحي إلى جانب الأسواق؟ | ar | correct | khan p1 |
+| 12 | من أي عصر يعود الحي القديم؟ | ar | abstained | khan p11 |
+| 13 | في أي محافظة يقع الحي؟ | ar | correct | khan p1 |
+| 14 | ماذا يجذب الحي بالنسبة للزوار؟ | ar | abstained | khan p1 |
+| 15 | ما اسم الرواية التي حملت اسم الحي؟ | ar | correct | khan p15 |
+| 16 | ما نوع المحلات الموجودة في الحي؟ | ar | abstained | khan p11 |
+| 17 | How much is a ticket to the British Museum? | negative | answered (wrong) | rosetta p62 |
+| 18 | Does the museum offer insurance for the stone? | negative | correct refusal | rosetta p31 |
+| 19 | Which restaurant is inside the museum? | negative | answered (wrong) | rosetta p24 |
+| 20 | Is there a hotel next to the stone? | negative | answered (wrong) | rosetta p33 |
+| 21 | كم يبعد خان الخليلي عن المطار؟ | negative | answered (wrong) | khan p15 |
+| 22 | هل يوجد مترو قريب من خان الخليلي؟ | negative | correct refusal | khan p15 |
+| 23 | ما هو سعر التأمين على البضائع في الخان؟ | negative | correct refusal | khan p10 |
+| 24 | هل توجد فنادق داخل خان الخليلي؟ | negative | answered (wrong) | khan p6 |
+
+What this says: the system gets about half of the answerable questions right on
+documents it was not built around, and it refuses only 3 of 8 hard negatives. The
+Arabic abstentions are mostly the coverage floor refusing questions whose wording
+does not overlap the article. That is the honest state: a working prototype, not a
+release.
+
 ### What it fails at
 
 - **English paraphrases are the weak spot.** "What is the reservoir behind it

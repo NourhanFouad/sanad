@@ -67,6 +67,29 @@ def test_a_hard_negative_naming_another_dam_is_refused():
     assert verdict["unknown_tokens"] or verdict["coverage"] < 1.0
 
 
+def test_the_release_benchmark_is_frozen_and_its_negatives_are_absent():
+    import hashlib, json, pathlib
+    from sanad.bench import freeze, negatives_absent
+
+    assert negatives_absent() == []
+    frozen = freeze()
+    stored = json.loads(pathlib.Path("data/frozen_bench.json").read_text())
+    assert stored["sha256"] == frozen["sha256"]
+    payload = json.dumps(stored["items"], ensure_ascii=False, sort_keys=True)
+    assert hashlib.sha256(payload.encode("utf-8")).hexdigest() == stored["sha256"]
+    assert len(stored["items"]) == 24
+
+
+def test_the_benchmark_reports_every_category_and_a_total():
+    from sanad.bench import run
+    result = run()
+    for category in ("en", "ar", "negative", "overall"):
+        assert category in result["summary"]
+    assert result["summary"]["overall"]["items"] == 24
+    assert result["summary"]["overall"]["correct"] == sum(
+        1 for row in result["outcomes"] if row["correct"])
+
+
 def test_the_reported_test_set_is_frozen():
     """A frozen test set: if the questions change, this fails and the report is stale."""
     import hashlib, json, pathlib

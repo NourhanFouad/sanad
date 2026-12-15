@@ -1,0 +1,161 @@
+{
+  "method": "bm25",
+  "sha256": "aba0c42956b8d9969ec99693b6e64b5e5978d98273c90b3838b9d71e0e282b25",
+  "items": [
+    {
+      "question": "What is the reservoir behind it called?",
+      "language": "en",
+      "gold": {
+        "document": "aswan",
+        "pages": [
+          1,
+          17,
+          25,
+          30,
+          35,
+          37,
+          39,
+          45
+        ]
+      },
+      "answered": true,
+      "cited": {
+        "document": "aswan",
+        "page": 34
+      },
+      "correct": false
+    },
+    {
+      "question": "Which country helped Egypt pay for and build it?",
+      "language": "en",
+      "gold": {
+        "document": "aswan",
+        "pages": [
+          1
+        ]
+      },
+      "answered": true,
+      "cited": {
+        "document": "aswan",
+        "page": 46
+      },
+      "correct": false
+    },
+    {
+      "question": "What surface area does the lake cover?",
+      "language": "en",
+      "gold": {
+        "document": "aswan",
+        "pages": [
+          17
+        ]
+      },
+      "answered": true,
+      "cited": {
+        "document": "aswan",
+        "page": 17
+      },
+      "correct": true
+    },
+    {
+      "question": "أين يقع المتحف تحديدًا؟",
+      "language": "ar",
+      "gold": {
+        "document": "museum",
+        "pages": [
+          1,
+          10,
+          13,
+          15,
+          24
+        ]
+      },
+      "answered": true,
+      "cited": {
+        "document": "museum",
+        "page": 1
+      },
+      "correct": true
+    },
+    {
+      "question": "ما اسم العالم الفرنسي الذي فكّر في إنشاء متحف للآثار؟",
+      "language": "ar",
+      "gold": {
+        "document": "museum",
+        "pages": [
+          1,
+          6,
+          7,
+          8,
+          11,
+          27
+        ]
+      },
+      "answered": true,
+      "cited": {
+        "document": "museum",
+        "page": 1
+      },
+      "correct": true
+    },
+    {
+      "question": "في عهد أي خديوي افتُتح المتحف؟",
+      "language": "ar",
+      "gold": {
+        "document": "museum",
+        "pages": [
+          1,
+          10
+        ]
+      },
+      "answered": false,
+      "cited": {
+        "document": "museum",
+        "page": 7
+      },
+      "correct": false
+    },
+    {
+      "question": "What is the capacity of the Three Gorges Dam?",
+      "language": "negative",
+      "gold": {
+        "document": "aswan",
+        "pages": []
+      },
+      "answered": true,
+      "cited": {
+        "document": "aswan",
+        "page": 16
+      },
+      "correct": false
+    },
+    {
+      "question": "متى افتُتح متحف طنطا؟",
+      "language": "negative",
+      "gold": {
+        "document": "museum",
+        "pages": []
+      },
+      "answered": false,
+      "cited": {
+        "document": "museum",
+        "page": 13
+      },
+      "correct": true
+    },
+    {
+      "question": "ما هو سعر تذكرة الطلبة؟",
+      "language": "negative",
+      "gold": {
+        "document": "museum",
+        "pages": []
+      },
+      "answered": true,
+      "cited": {
+        "document": "museum",
+        "page": 25
+      },
+      "correct": false
+    }
+  ]
+}

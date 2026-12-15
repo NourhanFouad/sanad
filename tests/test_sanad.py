@@ -67,6 +67,29 @@ def test_a_hard_negative_naming_another_dam_is_refused():
     assert verdict["unknown_tokens"] or verdict["coverage"] < 1.0
 
 
+def test_the_reported_test_set_is_frozen():
+    """A frozen test set: if the questions change, this fails and the report is stale."""
+    import hashlib, json, pathlib
+    from sanad.fresh_eval import run, freeze
+
+    report = run()
+    frozen = freeze(report)
+    stored = json.loads(pathlib.Path("data/frozen_test.json").read_text())
+    assert stored["sha256"] == frozen["sha256"]
+    payload = json.dumps(stored["items"], ensure_ascii=False, sort_keys=True)
+    assert hashlib.sha256(payload.encode("utf-8")).hexdigest() == stored["sha256"]
+
+
+def test_the_table_and_the_per_item_record_agree():
+    from sanad.fresh_eval import run
+    report = run()
+    selected = report["selected_on_dev"]
+    entry = report["methods"][selected]
+    items = entry["items"]
+    correct = sum(1 for item in items if item["correct"])
+    assert entry["overall"] == round(correct / len(items), 3)
+
+
 def test_every_hard_negative_asks_about_something_the_corpus_lacks():
     from sanad.fresh_eval import negatives_are_truly_unanswerable
     assert negatives_are_truly_unanswerable() == []

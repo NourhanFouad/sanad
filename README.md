@@ -44,32 +44,35 @@ Two suites, kept apart so nothing is tuned on what is reported:
 `python3 -m sanad.fresh_eval`:
 
 ```
-method    thr   cov    dev  EN page@1   EN ans  AR page@1   AR ans
-bm25     2.70  0.30   0.56       0.33     0.67       1.00     1.00
-tfidf    0.00  0.30   0.56       0.33     0.67       1.00     1.00
-lsa      0.00  0.30   0.44       0.00     1.00       1.00     1.00
-
-method neg abstain    overall
-bm25         0.33       0.44
-tfidf        0.00       0.44
-lsa          0.00       0.33
+method    thr   cov    dev  EN page@1  EN ans  AR page@1  AR ans  neg abstain  overall
+bm25    2.70  0.30   0.67      0.33     1.00      0.67     0.67      0.33     0.44
+tfidf   0.00  0.30   0.56      0.33     0.67      1.00     1.00      0.00     0.44
+lsa     0.00  0.30   0.44      0.00     1.00      1.00     1.00      0.00     0.33
 ```
 
-The demo serves the same 78 pages and the settings of the best held-out method
-(BM25, score floor 2.7, coverage floor 0.3), so what a visitor sees is what the
-table describes.
+The method, the score floor and the coverage floor are all chosen on the dev half;
+the right-hand columns are the untouched half. `overall` is exactly the count of
+correct items divided by the number of items, and the per-item record is what the
+table is built from (a test enforces that they agree).
 
-- `EN page@1` / `AR page@1`: the cited chunk contains the answer string.
-- `EN ans` / `AR ans`: the share of questions it was willing to answer at all.
-- `neg abstain`: the share of hard negatives it refused. A hard negative is a
-  plausible question that shares vocabulary with the documents but is not
-  answered by them ("How tall is the Hoover Dam?" against an Aswan Dam corpus).
-- `overall`: correct page plus correct refusals, over every test question.
+Per-item outcomes for the selected method (bm25) on the held-out half:
 
-Two signals decide an answer: a score floor and a coverage floor (how much of
-the question's known vocabulary the page actually contains), plus a veto when the
-question names a capitalised entity the corpus never mentions. Coverage is what
-catches "Hoover Dam"; the score alone cannot.
+| question | language | outcome | cited |
+|---|---|---|---|
+| What is the reservoir behind it called? | en | wrong page | aswan p34 |
+| Which country helped Egypt pay for and build it? | en | wrong page | aswan p46 |
+| What surface area does the lake cover? | en | correct | aswan p17 |
+| أين يقع المتحف تحديدًا؟ | ar | correct | museum p1 |
+| ما اسم العالم الفرنسي الذي فكّر في إنشاء متحف للآثار | ar | correct | museum p1 |
+| في عهد أي خديوي افتُتح المتحف؟ | ar | abstained | no answer |
+| What is the capacity of the Three Gorges Dam? | negative | wrong page | aswan p16 |
+| متى افتُتح متحف طنطا؟ | negative | correct | no answer |
+| ما هو سعر تذكرة الطلبة؟ | negative | wrong page | museum p25 |
+
+The nine test items are frozen in `data/frozen_test.json` with a SHA-256 of the
+item list, and a test fails if the questions change without the report being
+regenerated. A release claim needs a fresh frozen set authored after the next
+round of changes; this one has now been looked at.
 
 ### What it fails at
 

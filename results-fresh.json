@@ -1,0 +1,156 @@
+{
+  "pages": 78,
+  "methods": {
+    "bm25": {
+      "threshold": 0.0,
+      "minimum_coverage": 0.5,
+      "dev_overall": 0.667,
+      "paraphrase_en": {
+        "n": 3,
+        "page_at_1": 1,
+        "answered": 2,
+        "misses": [
+          {
+            "q": "What is the reservoir behind it called?",
+            "why": "cited aswan p34, gold aswan p[1, 17, 25, 30, 35, 37, 39, 45]"
+          },
+          {
+            "q": "Which country helped Egypt pay for and build it?",
+            "why": "abstained (coverage 0.41, unknown 0.20)"
+          }
+        ],
+        "page_at_1_rate": 0.333,
+        "answer_rate": 0.667
+      },
+      "arabic": {
+        "n": 3,
+        "page_at_1": 2,
+        "answered": 3,
+        "misses": [
+          {
+            "q": "في عهد أي خديوي افتُتح المتحف؟",
+            "why": "cited museum p7, gold museum p[1, 10]"
+          }
+        ],
+        "page_at_1_rate": 0.667,
+        "answer_rate": 1.0
+      },
+      "hard_negatives": {
+        "n": 3,
+        "correct_abstain": 0,
+        "misses": [
+          {
+            "q": "What is the installed capacity of the Grand Ethiopian Renaissance Dam?",
+            "why": "answered from aswan p34"
+          },
+          {
+            "q": "متى افتُتح المتحف المصري الكبير في الجيزة؟",
+            "why": "answered from museum p27"
+          },
+          {
+            "q": "ما هو سعر تذكرة دخول المتحف للطلبة؟",
+            "why": "answered from museum p25"
+          }
+        ],
+        "abstain_rate": 0.0
+      },
+      "overall": 0.333
+    },
+    "tfidf": {
+      "threshold": 0.0,
+      "minimum_coverage": 0.6,
+      "dev_overall": 0.667,
+      "paraphrase_en": {
+        "n": 3,
+        "page_at_1": 1,
+        "answered": 1,
+        "misses": [
+          {
+            "q": "Which country helped Egypt pay for and build it?",
+            "why": "abstained (coverage 0.53, unknown 0.20)"
+          },
+          {
+            "q": "What surface area does the lake cover?",
+            "why": "abstained (coverage 0.28, unknown 0.00)"
+          }
+        ],
+        "page_at_1_rate": 0.333,
+        "answer_rate": 0.333
+      },
+      "arabic": {
+        "n": 3,
+        "page_at_1": 3,
+        "answered": 3,
+        "misses": [],
+        "page_at_1_rate": 1.0,
+        "answer_rate": 1.0
+      },
+      "hard_negatives": {
+        "n": 3,
+        "correct_abstain": 0,
+        "misses": [
+          {
+            "q": "What is the installed capacity of the Grand Ethiopian Renaissance Dam?",
+            "why": "answered from aswan p34"
+          },
+          {
+            "q": "متى افتُتح المتحف المصري الكبير في الجيزة؟",
+            "why": "answered from museum p17"
+          },
+          {
+            "q": "ما هو سعر تذكرة دخول المتحف للطلبة؟",
+            "why": "answered from museum p25"
+          }
+        ],
+        "abstain_rate": 0.0
+      },
+      "overall": 0.444
+    },
+    "lsa": {
+      "threshold": 0.0,
+      "minimum_coverage": 0.5,
+      "dev_overall": 0.556,
+      "paraphrase_en": {
+        "n": 3,
+        "page_at_1": 0,
+        "answered": 3,
+        "misses": [
+          {
+            "q": "What is the reservoir behind it called?",
+            "why": "cited aswan p34, gold aswan p[1, 17, 25, 30, 35, 37, 39, 45]"
+          },
+          {
+            "q": "Which country helped Egypt pay for and build it?",
+            "why": "cited aswan p38, gold aswan p[1]"
+          },
+          {
+            "q": "What surface area does the lake cover?",
+            "why": "cited aswan p33, gold aswan p[17]"
+          }
+        ],
+        "page_at_1_rate": 0.0,
+        "answer_rate": 1.0
+      },
+      "arabic": {
+        "n": 3,
+        "page_at_1": 3,
+        "answered": 3,
+        "misses": [],
+        "page_at_1_rate": 1.0,
+        "answer_rate": 1.0
+      },
+      "hard_negatives": {
+        "n": 3,
+        "correct_abstain": 2,
+        "misses": [
+          {
+            "q": "متى افتُتح المتحف المصري الكبير في الجيزة؟",
+            "why": "answered from museum p4"
+          }
+        ],
+        "abstain_rate": 0.667
+      },
+      "overall": 0.556
+    }
+  }
+}

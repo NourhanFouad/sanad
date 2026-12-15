@@ -9,9 +9,11 @@ import pathlib
 from flask import Flask, jsonify, render_template, request
 
 from sanad.evaluate import build_corpus
-from sanad.index import BM25, LSA, Tfidf, rank
+from sanad.index import BM25, LSA, Tfidf, decide, rank
 
+# thresholds and coverage floors chosen on the synthetic dev corpus
 THRESHOLDS = {"bm25": 0.05, "tfidf": 0.30, "lsa": 0.60}
+COVERAGE = {"bm25": 0.5, "tfidf": 0.6, "lsa": 0.5}
 RETRIEVERS = {"bm25": BM25, "tfidf": Tfidf, "lsa": LSA}
 
 
@@ -20,6 +22,7 @@ def create_app(corpus_directory=None, method="bm25"):
     corpus = build_corpus(corpus_directory or os.environ.get("SANAD_CORPUS", "data/pdfs"))
     retriever = RETRIEVERS[method](corpus)
     threshold = THRESHOLDS[method]
+    minimum_coverage = COVERAGE[method]
     app.config["CORPUS"] = corpus
     app.config["RETRIEVER"] = retriever
     app.config["THRESHOLD"] = threshold
@@ -28,13 +31,15 @@ def create_app(corpus_directory=None, method="bm25"):
         if not question.strip():
             return {"question": question, "abstained": True, "reason": "empty question"}
         ranked = rank(retriever, question, top_k=3)
-        page, score = ranked[0]
-        if score < threshold:
+        verdict = decide(retriever, question, threshold, minimum_coverage)
+        page, score = verdict["page"], verdict["score"]
+        if not verdict["answered"]:
             return {
                 "question": question,
                 "abstained": True,
                 "score": round(score, 3),
-                "reason": "no page scores above the abstain threshold",
+                "reason": "no page scores above the threshold with enough of the question in it",
+                "coverage": verdict["coverage"],
                 "near": [{"document": p.doc_id, "page": p.page_no, "score": round(s, 3)} for p, s in ranked],
             }
         return {

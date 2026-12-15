@@ -57,6 +57,27 @@ def test_all_three_retrievers_answer_the_same_way():
         assert score > 0
 
 
+def test_a_hard_negative_naming_another_dam_is_refused():
+    """'Hoover Dam' must not be answered from a corpus about the Aswan Dam."""
+    from sanad.fresh_eval import build_corpus as fresh_corpus
+    from sanad.index import BM25, decide
+    corpus, _ = fresh_corpus()
+    verdict = decide(BM25(corpus), "How tall is the Hoover Dam?", 0.0, 0.5)
+    assert verdict["answered"] is False
+    assert verdict["unknown_tokens"] or verdict["coverage"] < 1.0
+
+
+def test_the_fresh_suite_reports_english_arabic_and_negatives_separately():
+    from sanad.fresh_eval import run
+    report = run()
+    assert report["pages"] > 60
+    for name in ("bm25", "tfidf", "lsa"):
+        entry = report["methods"][name]
+        for bucket in ("paraphrase_en", "arabic", "hard_negatives"):
+            assert bucket in entry
+        assert "minimum_coverage" in entry
+
+
 def test_the_evaluation_reports_a_held_out_half_for_each_method():
     report = evaluate_all()
     assert report["pages"] >= 30

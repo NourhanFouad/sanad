@@ -123,5 +123,6 @@ def tokens(text):
 
 
 def sentences(text):
-    """The page split into sentence-sized pieces, for finer matching."""
-    return [piece for piece in re.split(r"[.!?؟।\n]+", text) if len(piece.strip()) > 12]
+    """The page as whole sentences: wrapped PDF lines are joined first."""
+    joined = re.sub(r"\s*\n\s*", " ", text or "")
+    return [piece.strip() for piece in re.split(r"(?<=[.!?؟])\s+", joined) if len(piece.strip()) > 12]

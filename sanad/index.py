@@ -160,6 +160,76 @@ class LSA:
         return (pages @ query_vector) / (page_norms * query_norm)
 
 
+def coverage(retriever, query, page):
+    """How much of the question's known vocabulary this page actually contains.
+
+    Only words the corpus knows are counted, weighted by rarity, so a rare term
+    the page is missing hurts more than a common one. Words the corpus has never
+    seen are reported separately: they are the strongest hint that the question
+    is about something else, but a single unknown word ("stand" in "how tall
+    does the dam stand") should not veto a good match.
+    """
+    query_tokens = tokens(query)
+    if not query_tokens:
+        return {"coverage": 0.0, "unknown_rate": 0.0}
+    vocabulary = set(retriever.corpus.vocabulary)
+    idf = getattr(retriever, "idf", {})
+    if isinstance(idf, dict):
+        lookup = idf
+    else:
+        lookup = {token: float(idf[retriever.corpus.index_of[token]])
+                  for token in vocabulary if token in retriever.corpus.index_of}
+    page_tokens = set(page.tokens)
+    total = found = 0.0
+    unknown = 0
+    unknown_tokens = []
+    for token in query_tokens:
+        if token not in vocabulary:
+            unknown += 1
+            unknown_tokens.append(token)
+            continue
+        weight = float(lookup.get(token, 1.0))
+        total += weight
+        if token in page_tokens:
+            found += weight
+    return {
+        "coverage": round(found / total, 3) if total else 0.0,
+        "unknown_rate": round(unknown / len(query_tokens), 3),
+        "unknown_tokens": unknown_tokens,
+    }
+
+
+def decide(retriever, query, threshold, minimum_coverage=0.6):
+    """Answer with a page, or refuse. A score floor and a coverage floor."""
+    ranked = rank(retriever, query, top_k=3)
+    page, score = ranked[0]
+    measure = coverage(retriever, query, page)
+    # A capitalised word the corpus never uses is usually a different entity:
+    # "Hoover Dam" against a corpus about the Aswan Dam. Lower-case noise such as
+    # "stand" in "how tall does the dam stand" is not treated as a veto.
+    words = {word.strip(".,؟?!").lower() for word in query.split()}
+    named_unknown = any(
+        token[0].isupper() for token in query.split()
+        if token.strip(".,؟?!").lower() in measure["unknown_tokens"]
+    )
+    answered = (
+        score >= threshold
+        and measure["coverage"] >= minimum_coverage
+        and not named_unknown
+    )
+    measure["named_unknown"] = named_unknown
+    return {
+        "answered": answered,
+        "page": page,
+        "score": score,
+        "coverage": measure["coverage"],
+        "unknown_rate": measure["unknown_rate"],
+        "unknown_tokens": measure["unknown_tokens"],
+        "named_unknown": measure.get("named_unknown", False),
+        "ranked": ranked,
+    }
+
+
 def rank(retriever, query, top_k=3):
     scores = retriever.scores(query)
     order = np.argsort(scores)[::-1][:top_k]

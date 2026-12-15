@@ -1,0 +1,97 @@
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from sanad.corpus import build_pdfs, read_pages
+from sanad.evaluate import build_corpus, evaluate_all
+from sanad.index import BM25, LSA, Tfidf, rank
+from sanad.normalize import from_pdf, tokens
+
+
+MIRRORED = "‫‪.‬مالتسالا نم اًموي ‪ ١٤‬لالخ جتنملا عاجرإ نكمي ‪:‬عاجرإلا ةسايس‬"
+
+
+def test_mirrored_arabic_from_a_pdf_is_repaired():
+    repaired = from_pdf(MIRRORED)
+    assert "إرجاع" in repaired
+    assert "سياسة" in repaired
+
+
+def test_numbers_inside_a_mirrored_run_stay_readable():
+    repaired = from_pdf(MIRRORED)
+    assert "١٤" in repaired          # the numeral is not reversed into nonsense
+    assert tokens(repaired).count("14") == 1   # and the index sees it as 14
+
+
+def test_the_tokenizer_joins_plurals_and_strips_the_article():
+    assert tokens("refunds") == tokens("refund")
+    assert tokens("المنتج") == tokens("منتج")
+
+
+def test_the_arabic_and_english_pages_of_one_policy_match_the_same_query():
+    corpus = build_corpus()
+    retriever = BM25(corpus)
+    arabic = rank(retriever, "سياسة الإرجاع", 1)[0][0]
+    english = rank(retriever, "return policy", 1)[0][0]
+    assert arabic.doc_id == "returns" and english.doc_id == "returns"
+
+
+def test_a_page_citation_names_the_document_and_the_page():
+    corpus = build_corpus()
+    page, score = rank(BM25(corpus), "How many days do I have to return a product?", 1)[0]
+    assert page.doc_id == "returns"
+    assert page.page_no == 2
+    assert score > 0
+
+
+def test_an_unrelated_query_scores_zero_everywhere():
+    corpus = build_corpus()
+    scores = BM25(corpus).scores("zzzqqq")
+    assert float(max(scores)) == 0.0
+
+
+def test_all_three_retrievers_answer_the_same_way():
+    corpus = build_corpus()
+    for builder in (BM25, Tfidf, LSA):
+        page, score = rank(builder(corpus), "annual leave working days", 1)[0]
+        assert page.doc_id == "handbook"
+        assert score > 0
+
+
+def test_the_evaluation_reports_a_held_out_half_for_each_method():
+    report = evaluate_all()
+    assert report["pages"] >= 30
+    for name in ("bm25", "tfidf", "lsa"):
+        entry = report["retrievers"][name]
+        assert "test" in entry and entry["test"]["questions"] > 0
+        assert 0.0 <= entry["test"]["overall"] <= 1.0
+
+
+def test_the_lexical_baseline_actually_finds_pages():
+    report = evaluate_all()
+    assert report["retrievers"]["bm25"]["test"]["page_at_1"] >= 0.3
+
+
+def test_the_corpus_is_real_pdfs():
+    import tempfile
+    paths = build_pdfs(tempfile.mkdtemp())
+    assert len(paths) == 3
+    pages = read_pages(paths[0])
+    assert len(pages) >= 10
+    assert "Return policy" in " ".join(pages)
+
+
+def test_the_demo_cites_a_page_and_refuses_what_it_does_not_have():
+    from sanad.app import create_app
+    app = create_app()
+    client = app.test_client()
+    found = client.get("/api/ask?q=How many days do I have to return a product?").get_json()
+    assert found["abstained"] is False
+    assert found["citation"] == {"document": "returns", "page": 2}
+    missing = client.get("/api/ask?q=What is the CEO email address?").get_json()
+    assert missing["abstained"] is True
+
+
+def test_health_says_how_many_pages_are_indexed():
+    from sanad.app import create_app
+    payload = create_app().test_client().get("/health").get_json()
+    assert payload["ok"] is True and payload["pages"] >= 30

@@ -1,0 +1,86 @@
+{
+  "pages": 34,
+  "retrievers": {
+    "bm25": {
+      "threshold": 0.05,
+      "dev_overall": 0.308,
+      "test": {
+        "questions": 14,
+        "page_at_1": 0.556,
+        "recall_at_3": 0.667,
+        "answered": 9,
+        "abstained_on_answerable": 0,
+        "abstain_accuracy": 0.6,
+        "overall": 0.571,
+        "misses": [
+          {
+            "question": "How many branches does the company have in Alexandria?",
+            "why": "answered from returns p8 when the corpus has no answer"
+          },
+          {
+            "question": "What is the price of the annual maintenance contract?",
+            "why": "answered from handbook p2 when the corpus has no answer"
+          }
+        ]
+      }
+    },
+    "tfidf": {
+      "threshold": 0.3,
+      "dev_overall": 0.385,
+      "test": {
+        "questions": 14,
+        "page_at_1": 0.222,
+        "recall_at_3": 0.333,
+        "answered": 6,
+        "abstained_on_answerable": 3,
+        "abstain_accuracy": 0.8,
+        "overall": 0.429,
+        "misses": [
+          {
+            "question": "When does a refund reach me?",
+            "why": "abstained on an answerable question"
+          },
+          {
+            "question": "هل الاستبدال مجاني؟",
+            "why": "abstained on an answerable question"
+          },
+          {
+            "question": "هل يوجد عمل عن بعد؟",
+            "why": "abstained on an answerable question"
+          },
+          {
+            "question": "How many branches does the company have in Alexandria?",
+            "why": "answered from returns p8 when the corpus has no answer"
+          }
+        ]
+      }
+    },
+    "lsa": {
+      "threshold": 0.6,
+      "dev_overall": 0.385,
+      "test": {
+        "questions": 14,
+        "page_at_1": 0.444,
+        "recall_at_3": 0.556,
+        "answered": 8,
+        "abstained_on_answerable": 1,
+        "abstain_accuracy": 0.6,
+        "overall": 0.5,
+        "misses": [
+          {
+            "question": "هل يوجد عمل عن بعد؟",
+            "why": "abstained on an answerable question"
+          },
+          {
+            "question": "How many branches does the company have in Alexandria?",
+            "why": "answered from returns p8 when the corpus has no answer"
+          },
+          {
+            "question": "What is the price of the annual maintenance contract?",
+            "why": "answered from handbook p2 when the corpus has no answer"
+          }
+        ]
+      }
+    }
+  }
+}

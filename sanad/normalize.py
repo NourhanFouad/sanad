@@ -122,6 +122,53 @@ def tokens(text):
     ]
 
 
+# Hand-written, not corpus-derived: a small bilingual alias map for the ways a
+# question asks about a document. Kept short and readable on purpose.
+ALIASES = {
+    "found": ["discover", "unearth", "located"],
+    "discovered": ["find", "found"],
+    "kept": ["display", "exhibit", "housed", "museum"],
+    "display": ["exhibit", "kept", "shown"],
+    "built": ["construct", "erected", "founded"],
+    "founded": ["built", "established", "created"],
+    "created": ["founded", "built", "established"],
+    "opened": ["inaugurated", "established"],
+    "writer": ["author", "novelist"],
+    "author": ["writer", "novelist"],
+    "stone": ["stele", "slab"],
+    "scripts": ["script", "writing", "inscriptions"],
+    "weight": ["heavy", "tonnes"],
+    "price": ["cost", "ticket"],
+    "أُنشئ": ["بنى", "أنشأ", "تأسس"],
+    "أنشئ": ["بنى", "أنشأ", "تأسس"],
+    "الكاتب": ["المؤلف", "الأديب"],
+    "المؤلف": ["الكاتب", "الأديب"],
+    "عصر": ["عهد", "زمن"],
+    "عهد": ["عصر", "زمن"],
+    "محلات": ["متاجر", "دكاكين"],
+    "متاجر": ["محلات", "دكاكين"],
+    "سنة": ["عام", "تاريخ"],
+    "عام": ["سنة"],
+}
+
+
+def expand(tokens_in):
+    """Query-side expansion: add the aliases of each token, keeping the original."""
+    out = list(tokens_in)
+    for token in tokens_in:
+        for alias in ALIASES.get(token, ()):
+            stemmed = stem(normalize_arabic(alias.lower())) if not alias.isascii() else stem(alias.lower())
+            if stemmed not in out:
+                out.append(stemmed)
+    return out
+
+
+def trigrams(text, size=4):
+    """Character pieces, so morphology does not have to match exactly."""
+    cleaned = re.sub(r"[^0-9a-z\u0600-\u06FF]", "", normalize_arabic(clean(text).lower()))
+    return [cleaned[index:index + size] for index in range(max(0, len(cleaned) - size + 1))]
+
+
 def sentences(text):
     """The page as whole sentences: wrapped PDF lines are joined first."""
     joined = re.sub(r"\s*\n\s*", " ", text or "")

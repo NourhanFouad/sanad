@@ -9,23 +9,23 @@
   "summary": {
     "en": {
       "items": 8,
-      "correct": 4,
-      "rate": 0.5
+      "correct": 3,
+      "rate": 0.375
     },
     "ar": {
-      "items": 8,
-      "correct": 4,
-      "rate": 0.5
-    },
-    "negative": {
       "items": 8,
       "correct": 3,
       "rate": 0.375
     },
+    "negative": {
+      "items": 8,
+      "correct": 6,
+      "rate": 0.75
+    },
     "overall": {
       "items": 24,
-      "correct": 11,
-      "rate": 0.458
+      "correct": 12,
+      "rate": 0.5
     }
   },
   "outcomes": [
@@ -47,7 +47,7 @@
       "category": "en",
       "answered": true,
       "correct": false,
-      "cited": "rosetta p15",
+      "cited": "rosetta p8",
       "gold": [
         1,
         5,
@@ -80,7 +80,7 @@
       "category": "en",
       "answered": true,
       "correct": false,
-      "cited": "rosetta p14",
+      "cited": "rosetta p29",
       "gold": [
         2,
         4,
@@ -92,8 +92,8 @@
     {
       "question": "Who announced the transliteration in 1822?",
       "category": "en",
-      "answered": true,
-      "correct": true,
+      "answered": false,
+      "correct": false,
       "cited": "rosetta p3",
       "gold": [
         3,
@@ -151,7 +151,7 @@
     {
       "question": "Which decree does the text belong to?",
       "category": "en",
-      "answered": true,
+      "answered": false,
       "correct": false,
       "cited": "rosetta p12",
       "gold": [
@@ -167,8 +167,8 @@
     {
       "question": "من هو الكاتب الذي ألّف رواية باسم الحي؟",
       "category": "ar",
-      "answered": true,
-      "correct": true,
+      "answered": false,
+      "correct": false,
       "cited": "khan p1",
       "gold": [
         1,
@@ -201,7 +201,7 @@
       "category": "ar",
       "answered": false,
       "correct": false,
-      "cited": "khan p11",
+      "cited": "khan p5",
       "gold": [
         1,
         3,
@@ -264,8 +264,8 @@
     {
       "question": "How much is a ticket to the British Museum?",
       "category": "negative",
-      "answered": true,
-      "correct": false,
+      "answered": false,
+      "correct": true,
       "cited": "rosetta p62",
       "gold": []
     },
@@ -274,7 +274,7 @@
       "category": "negative",
       "answered": false,
       "correct": true,
-      "cited": "rosetta p31",
+      "cited": "rosetta p8",
       "gold": []
     },
     {
@@ -290,14 +290,14 @@
       "category": "negative",
       "answered": true,
       "correct": false,
-      "cited": "rosetta p33",
+      "cited": "rosetta p8",
       "gold": []
     },
     {
       "question": "كم يبعد خان الخليلي عن المطار؟",
       "category": "negative",
-      "answered": true,
-      "correct": false,
+      "answered": false,
+      "correct": true,
       "cited": "khan p15",
       "gold": []
     },
@@ -320,8 +320,8 @@
     {
       "question": "هل توجد فنادق داخل خان الخليلي؟",
       "category": "negative",
-      "answered": true,
-      "correct": false,
+      "answered": false,
+      "correct": true,
       "cited": "khan p6",
       "gold": []
     }

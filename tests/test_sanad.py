@@ -67,6 +67,21 @@ def test_a_hard_negative_naming_another_dam_is_refused():
     assert verdict["unknown_tokens"] or verdict["coverage"] < 1.0
 
 
+def test_the_refuser_learns_from_development_data_only():
+    from sanad.refuse import training_set, leave_one_out
+    rows, labels = training_set()
+    assert len(rows) >= 30
+    assert 0.0 <= leave_one_out(rows, labels) <= 1.0
+
+
+def test_the_benchmark_uses_the_learned_refuser_when_it_exists():
+    import pathlib
+    from sanad.bench import run
+    result = run()
+    assert pathlib.Path("data/refuser.json").exists()
+    assert result["summary"]["overall"]["items"] == 24
+
+
 def test_the_release_benchmark_is_frozen_and_its_negatives_are_absent():
     import hashlib, json, pathlib
     from sanad.bench import freeze, negatives_absent

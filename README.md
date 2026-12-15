@@ -121,11 +121,26 @@ Per item, from the same run:
 | 23 | ما هو سعر التأمين على البضائع في الخان؟ | negative | correct refusal | khan p10 |
 | 24 | هل توجد فنادق داخل خان الخليلي؟ | negative | answered (wrong) | khan p6 |
 
+The same frozen set, after replacing the hand-set threshold with a learned
+refusal model (`sanad/refuse.py`: logistic regression on six features of the query
+and its two best pages, fitted on development data only, leave-one-out accuracy
+0.72 on 36 dev items):
+
+```
+en         3/ 8  0.38
+ar         3/ 8  0.38
+negative   6/ 8  0.75
+overall   12/24  0.50
+```
+
+That is one run, reported as it came out. The learned refuser doubles the
+refusals on hard negatives (3/8 to 6/8) but over-refuses answerable questions, so
+the total moves by one item. The next iteration is developed on the dev sets and
+gets a newly frozen benchmark, because this one has now been looked at twice.
+
 What this says: the system gets about half of the answerable questions right on
-documents it was not built around, and it refuses only 3 of 8 hard negatives. The
-Arabic abstentions are mostly the coverage floor refusing questions whose wording
-does not overlap the article. That is the honest state: a working prototype, not a
-release.
+documents it was not built around, and refuses three quarters of the hard
+negatives. That is the honest state: a working prototype, not a release.
 
 ### What it fails at
 

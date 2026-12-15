@@ -9,7 +9,7 @@ from collections import Counter
 
 import numpy as np
 
-from sanad.normalize import sentences, tokens
+from sanad.normalize import expand, sentences, tokens, trigrams
 
 
 class Page:
@@ -18,6 +18,7 @@ class Page:
         self.page_no = page_no
         self.text = text
         self.tokens = tokens(text)
+        self.pieces = trigrams(text)
         self.sentences = [tokens(piece) for piece in sentences(text)] or [self.tokens]
 
     def __repr__(self):
@@ -56,7 +57,7 @@ class BM25:
         }
 
     def scores(self, query):
-        query_tokens = tokens(query)
+        query_tokens = expand(tokens(query))
         results = []
         for position, page in enumerate(self.corpus.pages):
             counts = Counter()
@@ -114,7 +115,7 @@ class Tfidf:
 
     def _vector(self, query):
         vector = np.zeros(len(self.corpus.vocabulary))
-        for token in tokens(query):
+        for token in expand(tokens(query)):
             column = self.corpus.index_of.get(token)
             if column is not None:
                 vector[column] += 1

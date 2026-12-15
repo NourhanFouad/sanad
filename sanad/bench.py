@@ -11,7 +11,9 @@ import hashlib
 import json
 import pathlib
 
-from sanad.index import BM25, Corpus, LSA, Page, Tfidf, decide
+import pathlib as _pathlib
+
+from sanad.index import BM25, Corpus, LSA, Page, Tfidf, decide, rank
 from sanad.wiki import chunks
 
 SOURCES = {
@@ -96,9 +98,19 @@ def run(path="data/frozen_bench.json"):
     frozen = json.loads(pathlib.Path(path).read_text())
     corpus = load_pages()
     retriever = {"bm25": BM25, "tfidf": Tfidf, "lsa": LSA}[SETTINGS["method"]](corpus)
+    model = None
+    model_path = _pathlib.Path("data/refuser.json")
+    if model_path.exists():
+        from sanad.refuse import answer_with_model, load
+
+        model = load(str(model_path))
+
     outcomes = []
     for item in frozen["items"]:
-        verdict = decide(retriever, item["question"], SETTINGS["threshold"], SETTINGS["minimum_coverage"])
+        if model is not None:
+            verdict = answer_with_model(retriever, model, item["question"])
+        else:
+            verdict = decide(retriever, item["question"], SETTINGS["threshold"], SETTINGS["minimum_coverage"])
         if item["category"] == "negative":
             correct = not verdict["answered"]
             gold = []

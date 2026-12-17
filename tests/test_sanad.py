@@ -183,3 +183,48 @@ def test_health_says_how_many_pages_are_indexed():
     from sanad.app import create_app
     payload = create_app().test_client().get("/health").get_json()
     assert payload["ok"] is True and payload["pages"] >= 30
+
+
+def test_windows_span_two_sentences():
+    from sanad.index import Page
+
+    page = Page("d", 1, "The temple was carved in the rock. It was dedicated to Ra. Later it was moved.")
+    assert len(page.windows) == 2
+    assert set(page.sentences[0]).issubset(set(page.windows[0]))
+
+
+def test_piece_overlap_rewards_morphology():
+    from sanad.index import Page, piece_overlap
+
+    page = Page("d", 1, "The stone is granodiorite and dark grey.")
+    assert piece_overlap("granodioritic", page) > 0.0
+    assert piece_overlap("zzzz", page) == 0.0
+
+
+def test_hybrid_scores_are_bounded_and_ordered():
+    from sanad.index import BM25, Corpus, Hybrid, Page
+
+    corpus = Corpus([Page("d", 1, "Lake Nasser rose behind the dam."),
+                     Page("d", 2, "Unrelated text about bread and markets.")])
+    hybrid = Hybrid(corpus, alpha=0.5)
+    scores = hybrid.scores("how high did Lake Nasser rise")
+    assert scores[0] > scores[1]
+    assert scores.max() <= 1.0 + hybrid.alpha + 1e-9
+    assert BM25(corpus, window=True).scores("Lake Nasser")[0] > 0
+
+
+def test_frozen2_guards_hold():
+    from sanad.frozen2 import problems
+
+    missing, answerable = problems()
+    assert missing == []
+    assert answerable == []
+
+
+def test_dev_choice_was_made_on_dev_material():
+    import json
+    import pathlib
+
+    choice = json.loads(pathlib.Path("data/dev_choice.json").read_text())
+    assert choice["chosen"]["method"] in {"bm25", "bm25_window", "hybrid"}
+    assert "development data only" in choice["note"]

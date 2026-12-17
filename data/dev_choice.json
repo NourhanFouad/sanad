@@ -1,0 +1,17 @@
+{
+  "chosen": {
+    "method": "bm25",
+    "alpha": null,
+    "threshold": 2.189,
+    "minimum_coverage": 0.3
+  },
+  "dev_correct": 18,
+  "dev_items": 33,
+  "dev_tally": {
+    "en": "6/11",
+    "ar": "7/11",
+    "negative": "5/11"
+  },
+  "dev_balanced": 0.545,
+  "note": "development data only: the older dev halves plus the twice-used Dec 15 benchmark"
+}

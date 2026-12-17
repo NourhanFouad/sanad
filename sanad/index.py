@@ -20,6 +20,9 @@ class Page:
         self.tokens = tokens(text)
         self.pieces = trigrams(text)
         self.sentences = [tokens(piece) for piece in sentences(text)] or [self.tokens]
+        # Two-sentence windows: a fact is often split across a sentence break
+        # ("It was carved in the 13th century BC. It was dedicated to Ra.").
+        self.windows = [first + second for first, second in zip(self.sentences, self.sentences[1:])] or self.sentences
 
     def __repr__(self):
         return "Page(%s p%d)" % (self.doc_id, self.page_no)
@@ -43,10 +46,11 @@ class BM25:
 
     name = "bm25"
 
-    def __init__(self, corpus, k1=1.5, b=0.75):
+    def __init__(self, corpus, k1=1.5, b=0.75, window=False):
         self.corpus = corpus
         self.k1 = k1
         self.b = b
+        self.window = window
         document_frequency = Counter()
         for counts in corpus.counts:
             document_frequency.update(counts.keys())
@@ -62,7 +66,8 @@ class BM25:
         for position, page in enumerate(self.corpus.pages):
             counts = Counter()
             best = 0.0
-            for sentence_tokens in page.sentences:
+            units = page.windows if self.window else page.sentences
+            for sentence_tokens in units:
                 sentence_counts = Counter(sentence_tokens)
                 score = 0.0
                 length = len(sentence_tokens) or 1
@@ -159,6 +164,38 @@ class LSA:
         page_norms = np.where(page_norms == 0, 1.0, page_norms)
         query_norm = np.linalg.norm(query_vector) or 1.0
         return (pages @ query_vector) / (page_norms * query_norm)
+
+
+def piece_overlap(query, page):
+    """Share of the question's character 4-grams the page also contains.
+
+    A fuzzy signal next to BM25's exact tokens: it still matches when a word is
+    inflected differently (granodiorite/granodioritic) or spelled with a clitic.
+    """
+    pieces = trigrams(query)
+    if not pieces:
+        return 0.0
+    page_pieces = set(page.pieces)
+    return sum(1 for piece in pieces if piece in page_pieces) / len(pieces)
+
+
+class Hybrid:
+    """BM25, rescaled to 0..1, plus a weighted character-overlap term."""
+
+    name = "hybrid"
+
+    def __init__(self, corpus, alpha=1.0, window=True, k1=1.5, b=0.75):
+        self.corpus = corpus
+        self.alpha = alpha
+        self.bm25 = BM25(corpus, k1=k1, b=b, window=window)
+        self.idf = self.bm25.idf
+
+    def scores(self, query):
+        base = self.bm25.scores(query)
+        top = float(base.max()) if base.size else 0.0
+        base = base / top if top else base
+        pieces = np.array([piece_overlap(query, page) for page in self.corpus.pages])
+        return base + self.alpha * pieces
 
 
 def coverage(retriever, query, page):

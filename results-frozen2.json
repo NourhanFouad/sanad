@@ -1,0 +1,359 @@
+{
+  "sha256": "066ca2a8ce028c2db0720ca926e95b3428e9b7979823ec312eb9dc49d678eb57",
+  "settings": {
+    "method": "bm25",
+    "alpha": null,
+    "threshold": 2.189,
+    "minimum_coverage": 0.3
+  },
+  "pages": 127,
+  "documents": {
+    "abusimbel": {
+      "url": "https://en.wikipedia.org/wiki/Abu_Simbel",
+      "title": "Abu Simbel"
+    },
+    "mosque": {
+      "url": "https://ar.wikipedia.org/wiki/مسجد_محمد_علي",
+      "title": "مسجد محمد علي"
+    }
+  },
+  "summary": {
+    "en": {
+      "items": 8,
+      "correct": 6,
+      "rate": 0.75
+    },
+    "ar": {
+      "items": 8,
+      "correct": 6,
+      "rate": 0.75
+    },
+    "negative": {
+      "items": 8,
+      "correct": 2,
+      "rate": 0.25
+    },
+    "overall": {
+      "items": 24,
+      "correct": 14,
+      "rate": 0.583
+    },
+    "answered_share": 0.938
+  },
+  "outcomes": [
+    {
+      "question": "In which century BC were the temples carved out of the mountainside?",
+      "category": "en",
+      "answered": true,
+      "correct": true,
+      "score": 17.797,
+      "coverage": 1.0,
+      "cited": "abusimbel p1",
+      "gold": [
+        1
+      ]
+    },
+    {
+      "question": "Which pharaoh's reign saw the temples built?",
+      "category": "en",
+      "answered": true,
+      "correct": true,
+      "score": 6.157,
+      "coverage": 0.53,
+      "cited": "abusimbel p1",
+      "gold": [
+        1,
+        3,
+        10,
+        14,
+        22,
+        72,
+        73,
+        74,
+        76,
+        83,
+        84,
+        89
+      ]
+    },
+    {
+      "question": "What is the name of his chief wife, honoured in the smaller temple?",
+      "category": "en",
+      "answered": true,
+      "correct": true,
+      "score": 8.382,
+      "coverage": 0.553,
+      "cited": "abusimbel p1",
+      "gold": [
+        1,
+        3,
+        72,
+        75,
+        78,
+        84,
+        89,
+        90
+      ]
+    },
+    {
+      "question": "In which year was the whole complex moved to higher ground?",
+      "category": "en",
+      "answered": true,
+      "correct": true,
+      "score": 9.316,
+      "coverage": 0.496,
+      "cited": "abusimbel p2",
+      "gold": [
+        2,
+        69
+      ]
+    },
+    {
+      "question": "Which lake would have submerged the temples?",
+      "category": "en",
+      "answered": true,
+      "correct": false,
+      "score": 5.437,
+      "coverage": 0.485,
+      "cited": "abusimbel p42",
+      "gold": [
+        1,
+        2,
+        91
+      ]
+    },
+    {
+      "question": "Which battle do the sculptures inside the Great Temple commemorate?",
+      "category": "en",
+      "answered": true,
+      "correct": true,
+      "score": 16.443,
+      "coverage": 1.0,
+      "cited": "abusimbel p1",
+      "gold": [
+        1,
+        78
+      ]
+    },
+    {
+      "question": "Who came across the small temple in March 1813?",
+      "category": "en",
+      "answered": true,
+      "correct": true,
+      "score": 9.149,
+      "coverage": 0.708,
+      "cited": "abusimbel p4",
+      "gold": [
+        4,
+        9
+      ]
+    },
+    {
+      "question": "When did the party finally get inside the Great Temple?",
+      "category": "en",
+      "answered": true,
+      "correct": false,
+      "score": 5.05,
+      "coverage": 0.629,
+      "cited": "abusimbel p1",
+      "gold": [
+        11
+      ]
+    },
+    {
+      "question": "في أي سنة بدأ بناء المسجد؟",
+      "category": "ar",
+      "answered": true,
+      "correct": false,
+      "score": 3.162,
+      "coverage": 1.0,
+      "cited": "mosque p11",
+      "gold": [
+        1,
+        10,
+        13,
+        14
+      ]
+    },
+    {
+      "question": "على غرار أي مسجد بُني تصميمه؟",
+      "category": "ar",
+      "answered": true,
+      "correct": true,
+      "score": 6.273,
+      "coverage": 0.649,
+      "cited": "mosque p1",
+      "gold": [
+        1,
+        10,
+        18
+      ]
+    },
+    {
+      "question": "من الخليفة الذي أمر بأضخم عملية ترميم؟",
+      "category": "ar",
+      "answered": true,
+      "correct": true,
+      "score": 4.991,
+      "coverage": 1.0,
+      "cited": "mosque p2",
+      "gold": [
+        2,
+        22
+      ]
+    },
+    {
+      "question": "داخل أي قلعة يقع المسجد؟",
+      "category": "ar",
+      "answered": true,
+      "correct": true,
+      "score": 4.939,
+      "coverage": 0.579,
+      "cited": "mosque p2",
+      "gold": [
+        2,
+        11
+      ]
+    },
+    {
+      "question": "من هو المهندس التركي الذي وضع تصميم المسجد؟",
+      "category": "ar",
+      "answered": true,
+      "correct": true,
+      "score": 7.226,
+      "coverage": 0.698,
+      "cited": "mosque p10",
+      "gold": [
+        10
+      ]
+    },
+    {
+      "question": "بأي طراز معماري بُني المسجد؟",
+      "category": "ar",
+      "answered": false,
+      "correct": false,
+      "score": 3.213,
+      "coverage": 0.24,
+      "cited": "mosque p9",
+      "gold": [
+        1,
+        4,
+        5,
+        13
+      ]
+    },
+    {
+      "question": "بأي مادة كُسيت جدران المسجد؟",
+      "category": "ar",
+      "answered": true,
+      "correct": true,
+      "score": 5.252,
+      "coverage": 0.637,
+      "cited": "mosque p17",
+      "gold": [
+        1,
+        11,
+        14,
+        17,
+        18,
+        20,
+        25,
+        26
+      ]
+    },
+    {
+      "question": "في أي سنة توفي محمد علي باشا؟",
+      "category": "ar",
+      "answered": true,
+      "correct": true,
+      "score": 6.245,
+      "coverage": 0.575,
+      "cited": "mosque p9",
+      "gold": [
+        1,
+        9,
+        14
+      ]
+    },
+    {
+      "question": "How much is an entrance ticket to the temples?",
+      "category": "negative",
+      "answered": true,
+      "correct": false,
+      "score": 3.235,
+      "coverage": 0.84,
+      "cited": "abusimbel p78",
+      "gold": []
+    },
+    {
+      "question": "Is there a gift shop at the site?",
+      "category": "negative",
+      "answered": true,
+      "correct": false,
+      "score": 4.109,
+      "coverage": 0.605,
+      "cited": "abusimbel p5",
+      "gold": []
+    },
+    {
+      "question": "Which airline flies to the site?",
+      "category": "negative",
+      "answered": true,
+      "correct": false,
+      "score": 2.562,
+      "coverage": 1.0,
+      "cited": "abusimbel p8",
+      "gold": []
+    },
+    {
+      "question": "How many staff work at the site?",
+      "category": "negative",
+      "answered": true,
+      "correct": false,
+      "score": 3.338,
+      "coverage": 0.605,
+      "cited": "abusimbel p32",
+      "gold": []
+    },
+    {
+      "question": "كم سعر تذكرة الدخول إلى المسجد؟",
+      "category": "negative",
+      "answered": false,
+      "correct": true,
+      "score": 2.12,
+      "coverage": 1.0,
+      "cited": "mosque p11",
+      "gold": []
+    },
+    {
+      "question": "هل يوجد مصعد داخل المسجد؟",
+      "category": "negative",
+      "answered": true,
+      "correct": false,
+      "score": 3.27,
+      "coverage": 1.0,
+      "cited": "mosque p17",
+      "gold": []
+    },
+    {
+      "question": "ما هو رقم هاتف إدارة المسجد؟",
+      "category": "negative",
+      "answered": false,
+      "correct": true,
+      "score": 1.567,
+      "coverage": 1.0,
+      "cited": "mosque p22",
+      "gold": []
+    },
+    {
+      "question": "هل يُسمح بالتصوير داخل المسجد؟",
+      "category": "negative",
+      "answered": true,
+      "correct": false,
+      "score": 3.27,
+      "coverage": 1.0,
+      "cited": "mosque p17",
+      "gold": []
+    }
+  ]
+}

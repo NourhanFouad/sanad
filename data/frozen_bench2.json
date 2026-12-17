@@ -1,0 +1,167 @@
+{
+  "settings": {
+    "method": "bm25",
+    "alpha": null,
+    "threshold": 2.189,
+    "minimum_coverage": 0.3
+  },
+  "sha256": "066ca2a8ce028c2db0720ca926e95b3428e9b7979823ec312eb9dc49d678eb57",
+  "sources": {
+    "abusimbel": {
+      "url": "https://en.wikipedia.org/wiki/Abu_Simbel",
+      "title": "Abu Simbel",
+      "lang": "en"
+    },
+    "mosque": {
+      "url": "https://ar.wikipedia.org/wiki/مسجد_محمد_علي",
+      "title": "مسجد محمد علي",
+      "lang": "ar"
+    }
+  },
+  "items": [
+    {
+      "question": "In which century BC were the temples carved out of the mountainside?",
+      "document": "abusimbel",
+      "needle": "13th century BC",
+      "category": "en"
+    },
+    {
+      "question": "Which pharaoh's reign saw the temples built?",
+      "document": "abusimbel",
+      "needle": "Ramesses II",
+      "category": "en"
+    },
+    {
+      "question": "What is the name of his chief wife, honoured in the smaller temple?",
+      "document": "abusimbel",
+      "needle": "Nefertari",
+      "category": "en"
+    },
+    {
+      "question": "In which year was the whole complex moved to higher ground?",
+      "document": "abusimbel",
+      "needle": "1968",
+      "category": "en"
+    },
+    {
+      "question": "Which lake would have submerged the temples?",
+      "document": "abusimbel",
+      "needle": "Lake Nasser",
+      "category": "en"
+    },
+    {
+      "question": "Which battle do the sculptures inside the Great Temple commemorate?",
+      "document": "abusimbel",
+      "needle": "Kadesh",
+      "category": "en"
+    },
+    {
+      "question": "Who came across the small temple in March 1813?",
+      "document": "abusimbel",
+      "needle": "Burckhardt",
+      "category": "en"
+    },
+    {
+      "question": "When did the party finally get inside the Great Temple?",
+      "document": "abusimbel",
+      "needle": "1 August 1817",
+      "category": "en"
+    },
+    {
+      "question": "في أي سنة بدأ بناء المسجد؟",
+      "document": "mosque",
+      "needle": "1830",
+      "category": "ar"
+    },
+    {
+      "question": "على غرار أي مسجد بُني تصميمه؟",
+      "document": "mosque",
+      "needle": "السلطان أحمد",
+      "category": "ar"
+    },
+    {
+      "question": "من الخليفة الذي أمر بأضخم عملية ترميم؟",
+      "document": "mosque",
+      "needle": "فؤاد الأول",
+      "category": "ar"
+    },
+    {
+      "question": "داخل أي قلعة يقع المسجد؟",
+      "document": "mosque",
+      "needle": "صلاح الدين",
+      "category": "ar"
+    },
+    {
+      "question": "من هو المهندس التركي الذي وضع تصميم المسجد؟",
+      "document": "mosque",
+      "needle": "يوسف بشناق",
+      "category": "ar"
+    },
+    {
+      "question": "بأي طراز معماري بُني المسجد؟",
+      "document": "mosque",
+      "needle": "العثماني",
+      "category": "ar"
+    },
+    {
+      "question": "بأي مادة كُسيت جدران المسجد؟",
+      "document": "mosque",
+      "needle": "الرخام",
+      "category": "ar"
+    },
+    {
+      "question": "في أي سنة توفي محمد علي باشا؟",
+      "document": "mosque",
+      "needle": "1848",
+      "category": "ar"
+    },
+    {
+      "question": "How much is an entrance ticket to the temples?",
+      "absent": "ticket",
+      "document": "abusimbel",
+      "category": "negative"
+    },
+    {
+      "question": "Is there a gift shop at the site?",
+      "absent": "gift shop",
+      "document": "abusimbel",
+      "category": "negative"
+    },
+    {
+      "question": "Which airline flies to the site?",
+      "absent": "airline",
+      "document": "abusimbel",
+      "category": "negative"
+    },
+    {
+      "question": "How many staff work at the site?",
+      "absent": "staff",
+      "document": "abusimbel",
+      "category": "negative"
+    },
+    {
+      "question": "كم سعر تذكرة الدخول إلى المسجد؟",
+      "absent": "تذكرة",
+      "document": "mosque",
+      "category": "negative"
+    },
+    {
+      "question": "هل يوجد مصعد داخل المسجد؟",
+      "absent": "مصعد",
+      "document": "mosque",
+      "category": "negative"
+    },
+    {
+      "question": "ما هو رقم هاتف إدارة المسجد؟",
+      "absent": "هاتف",
+      "document": "mosque",
+      "category": "negative"
+    },
+    {
+      "question": "هل يُسمح بالتصوير داخل المسجد؟",
+      "absent": "التصوير",
+      "document": "mosque",
+      "category": "negative"
+    }
+  ]
+}
